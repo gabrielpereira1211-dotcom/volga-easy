@@ -17,7 +17,7 @@ body{font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:va
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .brand img{width:44px;height:44px;border-radius:10px}
 h1{font-size:21px;line-height:1.1;margin:0}
-h1 b{color:inherit;font-weight:inherit}   /* 08/12/2026 (Gabriel): "o nome VOLGA tem duas formatações… deixar só uma" */
+h1 b{color:var(--brand);font-weight:inherit}   /* §647 (Gabriel 11/12/2026 15:21, com o print da caixa): ao abrir, SOMENTE a caixa "VOLGA (verde) Easy Construction" – igual à da ferramenta. O 08/12 tinha deixado o VOLGA preto só aqui e a ferramenta continuou verde: eram duas formatações na mesma abertura */
 p{color:var(--muted);font-size:13px;margin:4px 0 16px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
 input{display:block;width:100%;margin-top:4px;padding:11px 12px;font-size:16px;min-height:46px;border:1px solid #c9d3d9;border-radius:8px}   /* 16px: com menos que isso o iPhone dá zoom sozinho ao focar e a pessoa perde a tela de vista */
@@ -87,7 +87,7 @@ button:disabled{opacity:.6;cursor:default}
   function motor(tok){
     return obj(tok, "versao.txt").then(function(v){ v = v.trim();
       return cacheGet().then(function(c){ if (c && c.ver === v && c.html) return c.html;
-        espera("Baixando a versão nova da ferramenta…");
+        espera("Abrindo a ferramenta…");   /* §647: a abertura mostra sempre a mesma caixa, com o mesmo texto */
         return obj(tok, "motor.html").then(function(h){ cachePut({ver: v, html: h}); return h; }); }); });
   }
   function topo(){ return '<div class="brand">' + (ICO.indexOf("data:") === 0 ? '<img alt="" src="' + ICO + '">' : "") + '<h1><b>VOLGA</b> Easy Construction</h1></div>'; }
